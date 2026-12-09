@@ -3,12 +3,10 @@ package br.puc_rio.tecgraf.challenge.entity;
 import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-@Embeddable
 @Entity
 @Table(name = "payment")
 public class PaymentEntity {

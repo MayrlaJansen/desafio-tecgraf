@@ -25,18 +25,37 @@ public class GlobalExceptionHandler {
         Locale locale = LocaleContextHolder.getLocale();
 
         String message = messageSource.getMessage(
-            exception.getCode(),
-            null,
-            locale
-        );
+                exception.getCode(),
+                null,
+                locale);
 
         ApiErrorResponse response = new ApiErrorResponse(
-            exception.getCode(),
-            message
-        );
+                exception.getCode(),
+                message);
 
         return ResponseEntity
-            .status(HttpStatus.BAD_REQUEST)
-            .body(response);
+                .status(HttpStatus.BAD_REQUEST)
+                .body(response);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleResourceNotFound(
+            ResourceNotFoundException exception) {
+
+        Locale locale = LocaleContextHolder.getLocale();
+
+        String message = messageSource.getMessage(
+                exception.getCode(),
+                null,
+                locale);
+
+        ApiErrorResponse response = new ApiErrorResponse(
+                exception.getCode(),
+                message);
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(response);
+    }
+
 }
