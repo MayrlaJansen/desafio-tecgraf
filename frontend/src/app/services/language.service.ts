@@ -33,7 +33,8 @@ const translations = {
     quickDescription: 'Acesse as principais funcionalidades.',
     developedBy: 'Desenvolvido por',
     lightMode: 'Ativar modo claro',
-    darkMode: 'Ativar modo noturno'
+    darkMode: 'Ativar modo noturno',
+    errorLoadingData: 'Não foi possível carregar os dados. Tente novamente em instantes.',
   },
 
   en: {
@@ -65,7 +66,8 @@ const translations = {
     quickDescription: 'Access the main features.',
     developedBy: 'Developed by',
     lightMode: 'Enable light mode',
-    darkMode: 'Enable dark mode'
+    darkMode: 'Enable dark mode',
+    errorLoadingData: 'Unable to load the data. Please try again in a few moments.',
   },
 
   es: {
@@ -97,7 +99,8 @@ const translations = {
     quickDescription: 'Accede a las funciones principales.',
     developedBy: 'Desarrollado por',
     lightMode: 'Activar modo claro',
-    darkMode: 'Activar modo oscuro'
+    darkMode: 'Activar modo oscuro',
+    errorLoadingData: 'No se pudieron cargar los datos. Inténtalo de nuevo en unos instantes.',
   }
 };
 

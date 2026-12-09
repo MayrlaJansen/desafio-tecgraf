@@ -118,11 +118,9 @@
 
     @if (loadError()) {
     <p class="error-message">
-      Não foi possível carregar os dados. Verifique se o backend está em execução.
+      {{ t('errorLoadingData') }}
     </p>
     }
-
-
 
     <section class="content-grid">
       <article class="panel payment-panel">
