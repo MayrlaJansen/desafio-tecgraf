@@ -4,7 +4,6 @@ package br.puc_rio.tecgraf.challenge;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.ZoneId;
 import java.util.Date;
 
