@@ -11,8 +11,6 @@ import br.puc_rio.tecgraf.challenge.exception.DomainValidationException;
 
 public class FixedTermEmployee extends Employee {
 
-    private static final BigDecimal AGE_BONUS_RATE = new BigDecimal("0.03");
-
     public FixedTermEmployee(
             String firstName,
             String lastName,

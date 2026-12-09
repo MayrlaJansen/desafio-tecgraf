@@ -14,8 +14,6 @@ public class PermanentEmployee extends Employee {
 
     private static final BigDecimal BIRTHDAY_BONUS = new BigDecimal("200.00");
 
-    private static final BigDecimal AGE_BONUS_RATE = new BigDecimal("0.03");
-
     public PermanentEmployee(
             String firstName,
             String lastName,
