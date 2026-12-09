@@ -1,0 +1,27 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Payment {
+  cpf: string;
+  firstName: string;
+  lastName: string;
+  month: number;
+  year: number;
+  payment: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PaymentService {
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:8080/api/payments';
+
+  findByMonthAndYear(month: number, year: number): Observable<Payment[]> {
+    return this.http.get<Payment[]>(
+      `${this.apiUrl}/summary?month=${month}&year=${year}`
+    );
+  }
+}

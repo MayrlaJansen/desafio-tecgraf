@@ -9,45 +9,45 @@
     </div>
 
     <nav class="navigation">
-      <span class="nav-label">MENU PRINCIPAL</span>
+      <span class="nav-label">{{ t('mainMenu') }}</span>
 
       <a class="nav-item active" href="#">
         <span>▦</span>
-        Dashboard
+        {{ t('dashboard') }}
       </a>
 
       <a class="nav-item" href="#">
         <span>♙</span>
-        Funcionários
+        {{ t('employees') }}
       </a>
 
       <a class="nav-item" href="#">
         <span>＄</span>
-        Processar pagamentos
+        {{ t('processPayments') }}
       </a>
 
       <a class="nav-item" href="#">
         <span>◷</span>
-        Histórico
+        {{ t('history') }}
       </a>
 
       <a class="nav-item" href="#">
         <span>⇩</span>
-        Exportar CSV
+        {{ t('exportCsv') }}
       </a>
 
       <a class="nav-item" href="#">
         <span>⌖</span>
-        Consulta de CEPs
+        {{ t('zipCodes') }}
       </a>
     </nav>
 
     <div class="sidebar-bottom">
-      <span class="nav-label">PREFERÊNCIAS</span>
+      <span class="nav-label">{{ t('preferences') }}</span>
 
       <button class="nav-item">
         <span>⚙</span>
-        Configurações
+        {{ t('settings') }}
       </button>
     </div>
   </aside>
@@ -55,72 +55,90 @@
   <main class="main-content">
     <header class="topbar">
       <div>
-        <span class="breadcrumb">Início / Dashboard</span>
-        <h1>Dashboard</h1>
+        <span class="breadcrumb">{{ t('home') }} / {{ t('dashboard') }}</span>
+        <h1>{{ t('dashboard') }}</h1>
       </div>
 
       <div class="topbar-actions">
         <button class="icon-button" (click)="toggleTheme()"
-          [attr.aria-label]="isDarkMode() ? 'Ativar modo claro' : 'Ativar modo noturno'">
+          [attr.aria-label]="isDarkMode() ? t('lightMode') : t('darkMode')">
           {{ isDarkMode() ? '☀' : '☾' }}
         </button>
-        <button class="language-button">PT ▾</button>
+
+        <select class="language-button" [value]="language.language()"
+          (change)="changeLanguage($any($event.target).value)" aria-label="Language">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
       </div>
     </header>
 
     <section class="welcome-section">
       <div>
-        <h2>Olá! Bem-vinda 👋</h2>
-        <p>Acompanhe e gerencie os pagamentos dos funcionários.</p>
+        <h2>{{ t('welcome') }} 👋</h2>
+        <p>{{ t('welcomeDescription') }}</p>
       </div>
       <span class="welcome-decoration">✦</span>
     </section>
 
+
+
     <section class="metrics-grid">
       <article class="metric-card">
         <div class="metric-icon pink">♙</div>
-        <span>Total de funcionários</span>
-        <strong>—</strong>
-        <small>Funcionários ativos</small>
+        <span>{{ t('totalEmployees') }}</span>
+        <strong>{{ isLoading() ? '...' : totalEmployees() }}</strong>
+        <small>{{ t('activeEmployees') }}</small>
       </article>
 
       <article class="metric-card">
         <div class="metric-icon purple">＄</div>
-        <span>Pagamentos processados</span>
-        <strong>—</strong>
-        <small>Registros no sistema</small>
+        <span>{{ t('processedPayments') }}</span>
+        <strong>{{ isLoading() ? '...' : totalPayments() }}</strong>
+        <small>{{ t('systemRecords') }}</small>
       </article>
 
       <article class="metric-card">
         <div class="metric-icon blue">▤</div>
-        <span>Folha do mês</span>
-        <strong>—</strong>
-        <small>Valor total processado</small>
+        <span>{{ t('monthlyPayroll') }}</span>
+        <strong>
+          {{ isLoading() ? '...' : (totalPayroll() | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}
+        </strong>
+        <small>{{ t('totalProcessed') }}</small>
       </article>
 
       <article class="metric-card">
         <div class="metric-icon green">⌖</div>
-        <span>CEPs cadastrados</span>
-        <strong>—</strong>
-        <small>Localizados nos endereços</small>
+        <span>{{ t('registeredZipCodes') }}</span>
+        <strong>{{ isLoading() ? '...' : totalZipCodes() }}</strong>
+        <small>{{ t('foundAddresses') }}</small>
       </article>
     </section>
+
+    @if (loadError()) {
+    <p class="error-message">
+      Não foi possível carregar os dados. Verifique se o backend está em execução.
+    </p>
+    }
+
+
 
     <section class="content-grid">
       <article class="panel payment-panel">
         <div class="panel-heading">
           <div>
-            <h3>Processar folha de pagamento</h3>
-            <p>Calcule os pagamentos do mês anterior.</p>
+            <h3>{{ t('payrollTitle') }}</h3>
+            <p>{{ t('payrollDescription') }}</p>
           </div>
           <span class="panel-icon">＄</span>
         </div>
 
         <div class="form-placeholder">
-          <label for="reference-date">Data de referência</label>
+          <label for="reference-date">{{ t('referenceDate') }}</label>
           <input id="reference-date" type="date" />
           <button class="primary-button" disabled>
-            Processar pagamentos
+            {{ t('processButton') }}
           </button>
         </div>
       </article>
@@ -128,22 +146,22 @@
       <article class="panel quick-panel">
         <div class="panel-heading">
           <div>
-            <h3>Ações rápidas</h3>
-            <p>Acesse as principais funcionalidades.</p>
+            <h3>{{ t('quickActions') }}</h3>
+            <p>{{ t('quickDescription') }}</p>
           </div>
         </div>
 
         <div class="quick-actions">
-          <button class="quick-action">♙ <span>Funcionários</span></button>
-          <button class="quick-action">◷ <span>Histórico</span></button>
-          <button class="quick-action">⇩ <span>Exportar CSV</span></button>
-          <button class="quick-action">⌖ <span>Consultar CEPs</span></button>
+          <button class="quick-action">♙ <span>{{ t('employees') }}</span></button>
+          <button class="quick-action">◷ <span>{{ t('history') }}</span></button>
+          <button class="quick-action">⇩ <span>{{ t('exportCsv') }}</span></button>
+          <button class="quick-action">⌖ <span>{{ t('zipCodes') }}</span></button>
         </div>
       </article>
     </section>
 
     <footer class="footer">
-      <span>Desenvolvido por <strong>Mayrla Jansen</strong></span>
+      <span>{{ t('developedBy') }} <strong>Mayrla Jansen</strong></span>
       <span>Desafio Tecgraf · 2026</span>
     </footer>
   </main>

@@ -1,0 +1,36 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Employee {
+  cpf: string;
+  firstName: string;
+  lastName: string;
+  birthDate: string;
+  gender: string;
+  active: boolean;
+  baseSalary: number;
+  address: string | null;
+  type: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EmployeeService {
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:8080/api/employees';
+
+  findAllActive(): Observable<Employee[]> {
+    return this.http.get<Employee[]>(this.apiUrl);
+  }
+
+  findByCpf(cpf: string): Observable<Employee> {
+    return this.http.get<Employee>(`${this.apiUrl}/${cpf}`);
+  }
+
+  findActiveZipCodes(): Observable<string[]> {
+    return this.http.get<string[]>(`${this.apiUrl}/active/zip-codes`);
+  }
+}

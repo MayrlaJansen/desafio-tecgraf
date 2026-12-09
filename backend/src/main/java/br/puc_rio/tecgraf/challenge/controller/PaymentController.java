@@ -24,82 +24,93 @@ import br.puc_rio.tecgraf.challenge.dto.ProcessPaymentResponse;
 import br.puc_rio.tecgraf.challenge.service.PaymentService;
 import br.puc_rio.tecgraf.challenge.dto.PaymentHistoryResponse;
 import br.puc_rio.tecgraf.challenge.exception.DomainValidationException;
+import br.puc_rio.tecgraf.challenge.dto.PaymentExportResponse;
 
 @RestController
 @RequestMapping("/api/payments")
 public class PaymentController {
 
-    private final PaymentService paymentService;
+        private final PaymentService paymentService;
 
-    public PaymentController(PaymentService paymentService) {
-        this.paymentService = paymentService;
-    }
-
-    @PostMapping("/process")
-    public ResponseEntity<ProcessPaymentResponse> processPayments(
-            @RequestBody ProcessPaymentRequest request) {
-
-        if (request == null || request.referenceDate() == null) {
-            throw new DomainValidationException(
-                    "salary.referenceDate.required");
+        public PaymentController(PaymentService paymentService) {
+                this.paymentService = paymentService;
         }
 
-        Date referenceDate = request.referenceDate() == null
-                ? null
-                : Date.from(request.referenceDate()
-                        .atStartOfDay(ZoneId.systemDefault())
-                        .toInstant());
+        @PostMapping("/process")
+        public ResponseEntity<ProcessPaymentResponse> processPayments(
+                        @RequestBody ProcessPaymentRequest request) {
 
-        int processedEmployees = paymentService.processPayments(referenceDate);
+                if (request == null || request.referenceDate() == null) {
+                        throw new DomainValidationException(
+                                        "salary.referenceDate.required");
+                }
 
-        YearMonth payrollMonth = YearMonth
-                .from(request.referenceDate())
-                .minusMonths(1);
+                Date referenceDate = request.referenceDate() == null
+                                ? null
+                                : Date.from(request.referenceDate()
+                                                .atStartOfDay(ZoneId.systemDefault())
+                                                .toInstant());
 
-        ProcessPaymentResponse response = new ProcessPaymentResponse(
-                processedEmployees,
-                (short) payrollMonth.getMonthValue(),
-                (short) payrollMonth.getYear());
+                int processedEmployees = paymentService.processPayments(referenceDate);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(response);
-    }
+                YearMonth payrollMonth = YearMonth
+                                .from(request.referenceDate())
+                                .minusMonths(1);
 
-    @GetMapping("/{cpf}/history")
-    public ResponseEntity<List<PaymentHistoryResponse>> findPaymentHistory(
-            @PathVariable String cpf) {
+                ProcessPaymentResponse response = new ProcessPaymentResponse(
+                                processedEmployees,
+                                (short) payrollMonth.getMonthValue(),
+                                (short) payrollMonth.getYear());
 
-        List<PaymentHistoryResponse> history = paymentService.findPaymentHistory(cpf);
+                return ResponseEntity
+                                .status(HttpStatus.CREATED)
+                                .body(response);
+        }
 
-        return ResponseEntity.ok(history);
-    }
+        @GetMapping("/{cpf}/history")
+        public ResponseEntity<List<PaymentHistoryResponse>> findPaymentHistory(
+                        @PathVariable String cpf) {
 
-    @GetMapping("/export")
-    public ResponseEntity<byte[]> exportPayments(
-            @RequestParam Short month,
-            @RequestParam Short year) {
+                List<PaymentHistoryResponse> history = paymentService.findPaymentHistory(cpf);
 
-        byte[] csv = paymentService.exportPaymentsCsv(month, year);
+                return ResponseEntity.ok(history);
+        }
 
-        String filename = String.format(
-                "payments-%04d-%02d.csv",
-                year,
-                month);
+        @GetMapping("/summary")
+        public ResponseEntity<List<PaymentExportResponse>> findPaymentsSummary(
+                        @RequestParam Short month,
+                        @RequestParam Short year) {
 
-        HttpHeaders headers = new HttpHeaders();
+                List<PaymentExportResponse> payments = paymentService.findPaymentsForExport(month, year);
 
-        headers.setContentType(
-                MediaType.parseMediaType("text/csv; charset=UTF-8"));
+                return ResponseEntity.ok(payments);
+        }
 
-        headers.setContentDisposition(
-                ContentDisposition.attachment()
-                        .filename(filename, StandardCharsets.UTF_8)
-                        .build());
+        @GetMapping("/export")
+        public ResponseEntity<byte[]> exportPayments(
+                        @RequestParam Short month,
+                        @RequestParam Short year) {
 
-        return ResponseEntity.ok()
-                .headers(headers)
-                .body(csv);
-    }
+                byte[] csv = paymentService.exportPaymentsCsv(month, year);
+
+                String filename = String.format(
+                                "payments-%04d-%02d.csv",
+                                year,
+                                month);
+
+                HttpHeaders headers = new HttpHeaders();
+
+                headers.setContentType(
+                                MediaType.parseMediaType("text/csv; charset=UTF-8"));
+
+                headers.setContentDisposition(
+                                ContentDisposition.attachment()
+                                                .filename(filename, StandardCharsets.UTF_8)
+                                                .build());
+
+                return ResponseEntity.ok()
+                                .headers(headers)
+                                .body(csv);
+        }
 
 }
