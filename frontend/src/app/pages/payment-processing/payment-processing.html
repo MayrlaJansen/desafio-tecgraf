@@ -1,0 +1,43 @@
+<section class="panel payment-panel">
+  <div class="panel-heading">
+    <div>
+      <!-- <h3>{{ t('referenceDate') }}</h3> -->
+      <p>{{ t('payrollDescription') }}</p>
+    </div>
+    <span class="panel-icon">＄</span>
+  </div>
+
+  <div class="form-placeholder">
+    <label for="reference-date">{{ t('referenceDate') }}</label>
+
+    <input
+      id="reference-date"
+      type="date"
+      [value]="referenceDate()"
+      (change)="referenceDate.set($any($event.target).value)"
+      [disabled]="isProcessing()"
+    />
+
+    <button
+      class="primary-button"
+      (click)="submitPayroll()"
+      [disabled]="!referenceDate() || isProcessing()"
+    >
+      {{ isProcessing() ? t('processing') : t('processButton') }}
+    </button>
+  </div>
+
+  @if (processSuccess()) {
+    <p class="success-message">
+      {{ t('payrollProcessed') }}
+      {{ processedMonth() }}/{{ processedYear() }}.
+      {{ processedEmployees() }} {{ t('employeesProcessed') }}.
+    </p>
+  }
+
+  @if (processError()) {
+    <p class="error-message">
+      {{ t('payrollProcessError') }}
+    </p>
+  }
+</section>

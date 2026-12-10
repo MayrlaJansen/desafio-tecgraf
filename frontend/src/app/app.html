@@ -22,7 +22,8 @@
         {{ t('employees') }}
       </a>
 
-      <a class="nav-item" href="#">
+      <a class="nav-item" routerLink="/payment-processing" routerLinkActive="active"
+        #processingRoute="routerLinkActive">
         <span>＄</span>
         {{ t('processPayments') }}
       </a>
@@ -59,13 +60,15 @@
         <h1>
           {{ historyRoute.isActive
           ? t('history')
+          : processingRoute.isActive
+          ? t('processPayments')
           : exportRoute.isActive
           ? t('exportCsv')
           : zipCodesRoute.isActive
           ? t('zipCodes')
           : employeesRoute.isActive
           ? t('employees')
-          : t('dashboard')
+          : t('home')
           }}
         </h1>
       </div>

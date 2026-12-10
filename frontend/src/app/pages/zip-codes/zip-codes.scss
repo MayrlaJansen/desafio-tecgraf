@@ -89,7 +89,7 @@
   }
 }
 
-body.dark-theme {
+:host-context(body.dark-theme) {
   .zip-codes-card {
     background: #241f2b;
     box-shadow: none;
