@@ -11,12 +11,13 @@
     <nav class="navigation">
       <span class="nav-label">{{ t('mainMenu') }}</span>
 
-      <a class="nav-item active" href="#">
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" #dashboardRoute="routerLinkActive"
+        [routerLinkActiveOptions]="{ exact: true }">
         <span>▦</span>
         {{ t('dashboard') }}
       </a>
 
-      <a class="nav-item" href="#">
+      <a class="nav-item" routerLink="/employees" routerLinkActive="active" #employeesRoute="routerLinkActive">
         <span>♙</span>
         {{ t('employees') }}
       </a>
@@ -55,8 +56,14 @@
   <main class="main-content">
     <header class="topbar">
       <div>
-        <span class="breadcrumb">{{ t('home') }} / {{ t('dashboard') }}</span>
-        <h1>{{ t('dashboard') }}</h1>
+        <span class="breadcrumb">{{ t('home') }}</span>
+        <h1>
+          @if (employeesRoute.isActive) {
+          {{ t('employees') }}
+          } @else {
+          {{ t('dashboard') }}
+          }
+        </h1>
       </div>
 
       <div class="topbar-actions">
@@ -74,89 +81,7 @@
       </div>
     </header>
 
-    <section class="welcome-section">
-      <div>
-        <h2>{{ t('welcome') }} 👋</h2>
-        <p>{{ t('welcomeDescription') }}</p>
-      </div>
-      <span class="welcome-decoration">✦</span>
-    </section>
-
-
-
-    <section class="metrics-grid">
-      <article class="metric-card">
-        <div class="metric-icon pink">♙</div>
-        <span>{{ t('totalEmployees') }}</span>
-        <strong>{{ isLoading() ? '...' : totalEmployees() }}</strong>
-        <small>{{ t('activeEmployees') }}</small>
-      </article>
-
-      <article class="metric-card">
-        <div class="metric-icon purple">＄</div>
-        <span>{{ t('processedPayments') }}</span>
-        <strong>{{ isLoading() ? '...' : totalPayments() }}</strong>
-        <small>{{ t('systemRecords') }}</small>
-      </article>
-
-      <article class="metric-card">
-        <div class="metric-icon blue">▤</div>
-        <span>{{ t('monthlyPayroll') }}</span>
-        <strong>
-          {{ isLoading() ? '...' : (totalPayroll() | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}
-        </strong>
-        <small>{{ t('totalProcessed') }}</small>
-      </article>
-
-      <article class="metric-card">
-        <div class="metric-icon green">⌖</div>
-        <span>{{ t('registeredZipCodes') }}</span>
-        <strong>{{ isLoading() ? '...' : totalZipCodes() }}</strong>
-        <small>{{ t('foundAddresses') }}</small>
-      </article>
-    </section>
-
-    @if (loadError()) {
-    <p class="error-message">
-      {{ t('errorLoadingData') }}
-    </p>
-    }
-
-    <section class="content-grid">
-      <article class="panel payment-panel">
-        <div class="panel-heading">
-          <div>
-            <h3>{{ t('payrollTitle') }}</h3>
-            <p>{{ t('payrollDescription') }}</p>
-          </div>
-          <span class="panel-icon">＄</span>
-        </div>
-
-        <div class="form-placeholder">
-          <label for="reference-date">{{ t('referenceDate') }}</label>
-          <input id="reference-date" type="date" />
-          <button class="primary-button" disabled>
-            {{ t('processButton') }}
-          </button>
-        </div>
-      </article>
-
-      <article class="panel quick-panel">
-        <div class="panel-heading">
-          <div>
-            <h3>{{ t('quickActions') }}</h3>
-            <p>{{ t('quickDescription') }}</p>
-          </div>
-        </div>
-
-        <div class="quick-actions">
-          <button class="quick-action">♙ <span>{{ t('employees') }}</span></button>
-          <button class="quick-action">◷ <span>{{ t('history') }}</span></button>
-          <button class="quick-action">⇩ <span>{{ t('exportCsv') }}</span></button>
-          <button class="quick-action">⌖ <span>{{ t('zipCodes') }}</span></button>
-        </div>
-      </article>
-    </section>
+    <router-outlet />
 
     <footer class="footer">
       <span>{{ t('developedBy') }} <strong>Mayrla Jansen</strong></span>

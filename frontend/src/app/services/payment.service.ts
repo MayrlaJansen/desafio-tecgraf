@@ -3,25 +3,42 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Payment {
-  cpf: string;
-  firstName: string;
-  lastName: string;
-  month: number;
-  year: number;
-  payment: number;
+    cpf: string;
+    firstName: string;
+    lastName: string;
+    month: number;
+    year: number;
+    payment: number;
+}
+
+export interface ProcessPaymentRequest {
+    referenceDate: string;
+}
+
+export interface ProcessPaymentResponse {
+    processedEmployees: number;
+    month: number;
+    year: number;
 }
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class PaymentService {
-  private readonly http = inject(HttpClient);
+    private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/payments';
+    private readonly apiUrl = 'http://localhost:8080/api/payments';
 
-  findByMonthAndYear(month: number, year: number): Observable<Payment[]> {
-    return this.http.get<Payment[]>(
-      `${this.apiUrl}/summary?month=${month}&year=${year}`
-    );
-  }
+    findByMonthAndYear(month: number, year: number): Observable<Payment[]> {
+        return this.http.get<Payment[]>(
+            `${this.apiUrl}/summary?month=${month}&year=${year}`
+        );
+    }
+
+    processPayments(referenceDate: string): Observable<ProcessPaymentResponse> {
+        return this.http.post<ProcessPaymentResponse>(
+            `${this.apiUrl}/process`,
+            { referenceDate }
+        );
+    }
 }

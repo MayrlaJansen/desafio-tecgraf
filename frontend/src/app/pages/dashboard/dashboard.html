@@ -1,0 +1,100 @@
+<section class="welcome-section">
+    <div>
+        <h2>{{ t('welcome') }} 👋</h2>
+        <p>{{ t('welcomeDescription') }}</p>
+    </div>
+    <span class="welcome-decoration">✦</span>
+</section>
+
+<section class="metrics-grid">
+    <article class="metric-card">
+        <div class="metric-icon pink">♙</div>
+        <span>{{ t('totalEmployees') }}</span>
+        <strong>{{ isLoading() ? '...' : totalEmployees() }}</strong>
+        <small>{{ t('activeEmployees') }}</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-icon purple">＄</div>
+        <span>{{ t('processedPayments') }}</span>
+        <strong>{{ isLoading() ? '...' : totalPayments() }}</strong>
+        <small>{{ t('systemRecords') }}</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-icon blue">▤</div>
+        <span>{{ t('monthlyPayroll') }}</span>
+        <strong>
+            {{ isLoading() ? '...' : (totalPayroll() | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}
+        </strong>
+        <small>{{ t('totalProcessed') }}</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-icon green">⌖</div>
+        <span>{{ t('registeredZipCodes') }}</span>
+        <strong>{{ isLoading() ? '...' : totalZipCodes() }}</strong>
+        <small>{{ t('foundAddresses') }}</small>
+    </article>
+</section>
+
+@if (loadError()) {
+<p class="error-message">
+    {{ t('errorLoadingData') }}
+</p>
+}
+
+<section class="content-grid">
+    <article class="panel payment-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>{{ t('payrollTitle') }}</h3>
+                <p>{{ t('payrollDescription') }}</p>
+            </div>
+            <span class="panel-icon">＄</span>
+        </div>
+
+        <div class="form-placeholder">
+            <label for="reference-date">{{ t('referenceDate') }}</label>
+
+            <input id="reference-date" type="date" [value]="referenceDate()"
+                (change)="referenceDate.set($any($event.target).value)" [disabled]="isProcessing()" />
+
+            <button class="primary-button" (click)="submitPayroll()" [disabled]="!referenceDate() || isProcessing()">
+                {{ isProcessing() ? t('processing') : t('processButton') }}
+            </button>
+        </div>
+
+        @if (processSuccess()) {
+        <p class="success-message">
+            {{ t('payrollProcessed') }}
+            {{ processedMonth() }}/{{ processedYear() }}.
+            {{ processedEmployees() }} {{ t('employeesProcessed') }}.
+        </p>
+        }
+
+        @if (processError()) {
+        <p class="error-message">
+            {{ t('payrollProcessError') }}
+        </p>
+        }
+    </article>
+
+    <article class="panel quick-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>{{ t('quickActions') }}</h3>
+                <p>{{ t('quickDescription') }}</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-action" routerLink="/employees">
+                ♙ <span>{{ t('employees') }}</span>
+            </button>
+            <button class="quick-action">◷ <span>{{ t('history') }}</span></button>
+            <button class="quick-action">⇩ <span>{{ t('exportCsv') }}</span></button>
+            <button class="quick-action">⌖ <span>{{ t('zipCodes') }}</span></button>
+        </div>
+    </article>
+</section>

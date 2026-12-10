@@ -1,0 +1,75 @@
+<section class="employees-page">
+  <header class="page-header">
+    <div>
+      <h2>{{ t('employeeName') }}</h2>
+      <p>{{ t('employeesDescription') }}</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadEmployees()">
+      ↻ {{ t('refresh') }}
+    </button>
+  </header>
+
+  <div class="employees-toolbar">
+    <input
+      type="search"
+      [placeholder]="t('searchEmployees')"
+      [attr.aria-label]="t('searchEmployees')"
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+
+    <span class="employees-count">
+      {{ filteredEmployees().length }} {{ t('employeesCount') }}
+    </span>
+  </div>
+
+  @if (isLoading()) {
+    <div class="state-message">
+      {{ t('loadingEmployees') }}
+    </div>
+  } @else if (loadError()) {
+    <div class="state-message error">
+      {{ t('employeesLoadError') }}
+      <button (click)="loadEmployees()">
+        {{ t('tryAgain') }}
+      </button>
+    </div>
+  } @else if (filteredEmployees().length === 0) {
+    <div class="state-message">
+      {{ t('noEmployeesFound') }}
+    </div>
+  } @else {
+    <div class="employees-table-wrapper">
+      <table class="employees-table">
+        <thead>
+          <tr>
+            <th>CPF</th>
+            <th>{{ t('employeesTitle') }}</th>
+            <th>{{ t('gender') }}</th>
+            <th>{{ t('baseSalary') }}</th>
+            <th>{{ t('type') }}</th>
+            <th>{{ t('status') }}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (employee of filteredEmployees(); track employee.cpf) {
+            <tr>
+              <td>{{ employee.cpf }}</td>
+              <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+              <td>{{ employee.gender }}</td>
+              <td>
+                {{ employee.baseSalary | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+              </td>
+              <td>{{ employee.type }}</td>
+              <td>
+                <span class="status-active">{{ t('active') }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
