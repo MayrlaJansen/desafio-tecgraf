@@ -85,6 +85,12 @@ const translations = {
         october: 'Outubro',
         november: 'Novembro',
         december: 'Dezembro',
+        zipCodesTitle: 'Consulta de CEPs',
+        zipCodesDescription: 'CEPs cadastrados nos endereços dos funcionários ativos.',
+        loading: 'Carregando...',
+        loadingZipCodes: 'Carregando CEPs...',
+        zipCodesLoadError: 'Não foi possível carregar os CEPs.',
+        noZipCodesFound: 'Nenhum CEP encontrado.',
     },
 
     en: {
@@ -168,6 +174,12 @@ const translations = {
         october: 'October',
         november: 'November',
         december: 'December',
+        zipCodesTitle: 'ZIP Code Lookup',
+        zipCodesDescription: 'ZIP codes registered in active employees addresses.',
+        loading: 'Loading...',
+        loadingZipCodes: 'Loading ZIP codes...',
+        zipCodesLoadError: 'Could not load ZIP codes.',
+        noZipCodesFound: 'No ZIP codes found.',
     },
 
     es: {
@@ -251,6 +263,12 @@ const translations = {
         october: 'Octubre',
         november: 'Noviembre',
         december: 'Diciembre',
+        zipCodesTitle: 'Consulta de códigos postales',
+        zipCodesDescription: 'Códigos postales registrados en las direcciones de los empleados activos.',
+        loading: 'Cargando...',
+        loadingZipCodes: 'Cargando códigos postales...',
+        zipCodesLoadError: 'No fue posible cargar los códigos postales.',
+        noZipCodesFound: 'No se encontraron códigos postales.',
     }
 };
 

@@ -1,0 +1,44 @@
+<section class="page-header">
+  <div>
+    <p>{{ t('zipCodesDescription') }}</p>
+  </div>
+
+  <button class="refresh-button" (click)="loadZipCodes()" [disabled]="isLoading()">
+    {{ isLoading() ? t('loading') : t('refresh') }}
+  </button>
+</section>
+
+<section class="zip-codes-card">
+  @if (isLoading()) {
+    <p class="status-message">{{ t('loadingZipCodes') }}</p>
+  }
+
+  @if (loadError()) {
+    <div class="error-state">
+      <p>{{ t('zipCodesLoadError') }}</p>
+      <button class="refresh-button" (click)="loadZipCodes()">
+        {{ t('tryAgain') }}
+      </button>
+    </div>
+  }
+
+  @if (!isLoading() && !loadError() && zipCodes().length === 0) {
+    <p class="status-message">{{ t('noZipCodesFound') }}</p>
+  }
+
+  @if (!isLoading() && !loadError() && zipCodes().length > 0) {
+    <div class="zip-codes-summary">
+      <span>{{ t('registeredZipCodes') }}</span>
+      <strong>{{ zipCodes().length }}</strong>
+    </div>
+
+    <div class="zip-codes-grid">
+      @for (zipCode of zipCodes(); track zipCode) {
+        <article class="zip-code-item">
+          <span class="zip-code-icon">⌖</span>
+          <strong>{{ formatZipCode(zipCode) }}</strong>
+        </article>
+      }
+    </div>
+  }
+</section>

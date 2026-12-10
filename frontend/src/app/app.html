@@ -37,7 +37,7 @@
         {{ t('exportCsv') }}
       </a>
 
-      <a class="nav-item" href="#">
+      <a class="nav-item" routerLink="/zip-codes" routerLinkActive="active" #zipCodesRoute="routerLinkActive">
         <span>⌖</span>
         {{ t('zipCodes') }}
       </a>
@@ -58,11 +58,13 @@
       <div>
         <h1>
           {{ historyRoute.isActive
-          ? t('paymentHistoryTitle')
+          ? t('history')
           : exportRoute.isActive
-          ? t('exportTitle')
+          ? t('exportCsv')
+          : zipCodesRoute.isActive
+          ? t('zipCodes')
           : employeesRoute.isActive
-          ? t('employeesTitle')
+          ? t('employees')
           : t('dashboard')
           }}
         </h1>

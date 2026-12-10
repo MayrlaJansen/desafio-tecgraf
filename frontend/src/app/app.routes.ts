@@ -22,6 +22,11 @@ export const routes: Routes = [
             import('./pages/payment-export/payment-export').then(m => m.PaymentExport)
     },
     {
+        path: 'zip-codes',
+        loadComponent: () =>
+            import('./pages/zip-codes/zip-codes').then(m => m.ZipCodes)
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'
