@@ -27,12 +27,12 @@
         {{ t('processPayments') }}
       </a>
 
-      <a class="nav-item" href="#">
+      <a class="nav-item" routerLink="/payment-history" routerLinkActive="active" #historyRoute="routerLinkActive">
         <span>◷</span>
         {{ t('history') }}
       </a>
 
-      <a class="nav-item" href="#">
+      <a class="nav-item" routerLink="/payment-export" routerLinkActive="active" #exportRoute="routerLinkActive">
         <span>⇩</span>
         {{ t('exportCsv') }}
       </a>
@@ -56,13 +56,15 @@
   <main class="main-content">
     <header class="topbar">
       <div>
-        <span class="breadcrumb">{{ t('home') }}</span>
         <h1>
-          @if (employeesRoute.isActive) {
-          {{ t('employees') }}
-          } @else {
-          {{ t('dashboard') }}
-          }
+          {{ historyRoute.isActive
+          ? t('paymentHistoryTitle')
+          : exportRoute.isActive
+          ? t('exportTitle')
+          : employeesRoute.isActive
+          ? t('employeesTitle')
+          : t('dashboard')
+          }}
         </h1>
       </div>
 

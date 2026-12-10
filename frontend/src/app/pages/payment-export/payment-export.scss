@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.page-header {
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0;
+    color: #77717f;
+  }
+}
+
+.export-card {
+  max-width: 600px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8e4ec;
+  border-radius: 12px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8d2df;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+  }
+}
+
+.export-button {
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #6d3bbd;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.success-message,
+.error-message {
+  margin-top: 16px;
+}
+
+.success-message {
+  color: #238044;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+:host-context(body.dark-theme) {
+  .export-card {
+    background: #211d28;
+    border-color: #393241;
+  }
+
+  .page-header p {
+    color: #b9afc3;
+  }
+
+  .form-group input,
+  .form-group select {
+    background: #17141c;
+    border-color: #494151;
+    color: #f4eff7;
+  }
+}
+
+@media (max-width: 600px) {
+  .export-card {
+    padding: 16px;
+  }
+}

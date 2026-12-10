@@ -11,6 +11,12 @@ export interface Payment {
     payment: number;
 }
 
+export interface PaymentHistory {
+    month: number;
+    year: number;
+    payment: number;
+}
+
 export interface ProcessPaymentRequest {
     referenceDate: string;
 }
@@ -39,6 +45,17 @@ export class PaymentService {
         return this.http.post<ProcessPaymentResponse>(
             `${this.apiUrl}/process`,
             { referenceDate }
+        );
+    }
+
+    findHistoryByCpf(cpf: string): Observable<PaymentHistory[]> {
+        return this.http.get<PaymentHistory[]>(`${this.apiUrl}/${cpf}/history`);
+    }
+
+    exportPayments(month: number, year: number): Observable<Blob> {
+        return this.http.get(
+            `${this.apiUrl}/export?month=${month}&year=${year}`,
+            { responseType: 'blob' }
         );
     }
 }

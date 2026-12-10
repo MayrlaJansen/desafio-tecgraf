@@ -92,8 +92,12 @@
             <button class="quick-action" routerLink="/employees">
                 ♙ <span>{{ t('employees') }}</span>
             </button>
-            <button class="quick-action">◷ <span>{{ t('history') }}</span></button>
-            <button class="quick-action">⇩ <span>{{ t('exportCsv') }}</span></button>
+            <button class="quick-action" routerLink="/payment-history">
+                ◷ <span>{{ t('history') }}</span>
+            </button>
+            <button class="quick-action" routerLink="/payment-export">
+                ⇩ <span>{{ t('exportCsv') }}</span>
+            </button>
             <button class="quick-action">⌖ <span>{{ t('zipCodes') }}</span></button>
         </div>
     </article>

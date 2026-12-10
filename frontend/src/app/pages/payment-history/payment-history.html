@@ -1,0 +1,66 @@
+<section class="page-header">
+  <div>
+    <p>{{ t('paymentHistoryDescription') }}</p>
+  </div>
+</section>
+
+<section class="history-card">
+  <form (submit)="$event.preventDefault(); search()">
+    <label for="cpf">{{ t('cpf') }}</label>
+
+    <div class="search-container">
+      <input
+        id="cpf"
+        type="text"
+        maxlength="14"
+        [value]="cpf()"
+        (input)="cpf.set($any($event.target).value)"
+        placeholder="000.000.000-00"
+      />
+
+      <button type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? t('searching') : t('search') }}
+      </button>
+    </div>
+
+    @if (invalidCpf()) {
+      <p class="error-message">{{ t('invalidCpf') }}</p>
+    }
+  </form>
+
+  @if (isLoading()) {
+    <p class="status-message">{{ t('loadingHistory') }}</p>
+  }
+
+  @if (loadError()) {
+    <p class="error-message">{{ t('historyLoadError') }}</p>
+  }
+
+  @if (hasSearched() && history().length === 0) {
+    <p class="status-message">{{ t('noPaymentHistory') }}</p>
+  }
+
+  @if (hasSearched() && history().length > 0) {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ t('month') }}</th>
+            <th>{{ t('year') }}</th>
+            <th>{{ t('paymentValue') }}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (payment of history(); track payment.year + '-' + payment.month) {
+            <tr>
+              <td>{{ payment.month }}</td>
+              <td>{{ payment.year }}</td>
+              <td>{{ payment.payment | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

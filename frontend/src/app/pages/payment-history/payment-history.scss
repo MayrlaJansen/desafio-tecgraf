@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.page-header {
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0;
+    color: #77717f;
+  }
+}
+
+.history-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8e4ec;
+  border-radius: 12px;
+}
+
+.history-card form {
+  max-width: 600px;
+}
+
+.history-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.search-container {
+  display: flex;
+  gap: 12px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d8d2df;
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #6d3bbd;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.status-message,
+.error-message {
+  margin-top: 16px;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+.table-container {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e8e4ec;
+  }
+
+  th {
+    font-weight: 600;
+    color: #77717f;
+  }
+}
+
+:host-context(body.dark-theme) {
+  .history-card {
+    background: #211d28;
+    border-color: #393241;
+  }
+
+  .page-header p,
+  table th {
+    color: #b9afc3;
+  }
+
+  .search-container input {
+    background: #17141c;
+    border-color: #494151;
+    color: #f4eff7;
+  }
+
+  table th,
+  table td {
+    border-color: #393241;
+  }
+}
+
+@media (max-width: 600px) {
+  .history-card {
+    padding: 16px;
+  }
+
+  .search-container {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
