@@ -91,6 +91,10 @@ const translations = {
         loadingZipCodes: 'Carregando CEPs...',
         zipCodesLoadError: 'Não foi possível carregar os CEPs.',
         noZipCodesFound: 'Nenhum CEP encontrado.',
+        downloadPdf: 'Baixar PDF',
+        exportingPdf: 'Gerando PDF...',
+        exportPdfSuccess: 'PDF gerado com sucesso!',
+        exportPdfError: 'Erro ao gerar o PDF.',
     },
 
     en: {
@@ -180,6 +184,10 @@ const translations = {
         loadingZipCodes: 'Loading ZIP codes...',
         zipCodesLoadError: 'Could not load ZIP codes.',
         noZipCodesFound: 'No ZIP codes found.',
+        downloadPdf: 'Download PDF',
+        exportingPdf: 'Generating PDF...',
+        exportPdfSuccess: 'PDF generated successfully!',
+        exportPdfError: 'Error generating PDF.',
     },
 
     es: {
@@ -269,6 +277,10 @@ const translations = {
         loadingZipCodes: 'Cargando códigos postales...',
         zipCodesLoadError: 'No fue posible cargar los códigos postales.',
         noZipCodesFound: 'No se encontraron códigos postales.',
+        downloadPdf: 'Descargar PDF',
+        exportingPdf: 'Generando PDF...',
+        exportPdfSuccess: '¡PDF generado correctamente!',
+        exportPdfError: 'Error al generar el PDF.',
     }
 };
 

@@ -7,7 +7,8 @@
 <section class="export-card">
     <div class="form-group">
         <label for="month">{{ t('month') }}</label>
-        <select id="month" [value]="month()" (change)="month.set(+$any($event.target).value); onPeriodChange()" [disabled]="isLoading()">
+        <select id="month" [value]="month()" (change)="month.set(+$any($event.target).value); onPeriodChange()"
+            [disabled]="isLoading() || isPdfLoading()">
             @for (item of [
             { value: 1, label: t('january') },
             { value: 2, label: t('february') },
@@ -29,13 +30,20 @@
 
     <div class="form-group">
         <label for="year">{{ t('year') }}</label>
-        <input id="year" type="number" min="1" [value]="year()" (input)="year.set(+$any($event.target).value); onPeriodChange()"
-            [disabled]="isLoading()" />
+        <input id="year" type="number" min="1" [value]="year()"
+            (input)="year.set(+$any($event.target).value); onPeriodChange()"
+            [disabled]="isLoading() || isPdfLoading()" />
     </div>
 
-    <button class="export-button" (click)="exportCsv()" [disabled]="isLoading()">
-        {{ isLoading() ? t('exporting') : t('downloadCsv') }}
-    </button>
+    <div class="export-actions">
+        <button class="export-button csv-button" (click)="exportCsv()" [disabled]="isLoading() || isPdfLoading()">
+            {{ isLoading() ? t('exporting') : t('downloadCsv') }}
+        </button>
+
+        <button class="export-button pdf-button" (click)="exportPdf()" [disabled]="isLoading() || isPdfLoading()">
+            {{ isPdfLoading() ? t('exportingPdf') : t('downloadPdf') }}
+        </button>
+    </div>
 
     @if (invalidPeriod()) {
     <p class="error-message">{{ t('invalidPeriod') }}</p>
@@ -47,5 +55,13 @@
 
     @if (exportError()) {
     <p class="error-message">{{ t('exportError') }}</p>
+    }
+
+    @if (pdfSuccess()) {
+    <p class="success-message">{{ t('exportPdfSuccess') }}</p>
+    }
+
+    @if (pdfError()) {
+    <p class="error-message">{{ t('exportPdfError') }}</p>
     }
 </section>
