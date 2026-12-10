@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.puc_rio.tecgraf.challenge.dto.EmployeeResponse;
 import br.puc_rio.tecgraf.challenge.service.EmployeeService;
+import br.puc_rio.tecgraf.challenge.dto.ActiveEmployeeZipCodeResponse;
 
 @RestController
 @RequestMapping("/api/employees")
@@ -37,7 +38,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/active/zip-codes")
-    public ResponseEntity<List<String>> findActiveZipCodes() {
+    public ResponseEntity<List<ActiveEmployeeZipCodeResponse>> findActiveZipCodes() {
 
         return ResponseEntity.ok(
                 employeeService.findActiveEmployeeZipCodes());

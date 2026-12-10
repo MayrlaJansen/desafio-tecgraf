@@ -22,25 +22,39 @@
     </div>
     }
 
-    @if (!isLoading() && !loadError() && zipCodes().length === 0) {
+    @if (!isLoading() && !loadError()) {
+    <div class="search-container">
+        <input type="text" inputmode="numeric" maxlength="9" [value]="searchZipCode()"
+            (input)="onSearchZipCode($any($event.target).value)" [placeholder]="t('searchZipCodePlaceholder')"
+            [attr.aria-label]="t('searchZipCodePlaceholder')" />
+    </div>
+
+    @if (filteredZipCodes().length > 0) {
+    <div class="table-container">
+        <table class="zip-codes-table">
+            <thead>
+                <tr>
+                    <th>{{ t('employeeColumn') }}</th>
+                    <th>{{ t('zipCodeColumn') }}</th>
+                    <th>{{ t('addressColumn') }}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (employee of filteredZipCodes(); track employee.zipCode + employee.employeeName) {
+                <tr>
+                    <td>{{ employee.employeeName }}</td>
+                    <td class="zip-code-value">{{ employee.zipCode }}</td>
+                    <td>{{ employee.address }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    } @else if (searchZipCode()) {
+    <p class="status-message">{{ t('noZipCodeMatches') }}</p>
+    } @else {
     <p class="status-message">{{ t('noZipCodesFound') }}</p>
     }
-
-    @if (!isLoading() && !loadError() && zipCodes().length > 0) {
-    <div class="zip-codes-summary">
-        <span>{{ t('registeredZipCodes') }}</span>
-        <strong>{{ zipCodes().length }}</strong>
-    </div>
-
-    <div class="zip-codes-grid">
-        @for (zipCode of zipCodes(); track zipCode) {
-        <article class="zip-code-item">
-            <span class="zip-code-icon">
-                <svg lucideMapPin [size]="20"></svg>
-            </span>
-            <strong>{{ formatZipCode(zipCode) }}</strong>
-        </article>
-        }
-    </div>
     }
 </section>

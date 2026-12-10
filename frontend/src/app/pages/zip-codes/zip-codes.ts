@@ -1,16 +1,20 @@
 import {
   Component,
   signal,
+  computed,
   OnInit,
   Inject,
   PLATFORM_ID
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
-
 import { LucideMapPin } from '@lucide/angular';
 
-import { EmployeeService } from '../../services/employee.service';
+import {
+  EmployeeService,
+  ActiveEmployeeZipCode
+} from '../../services/employee.service';
+
 import { LanguageService } from '../../services/language.service';
 
 @Component({
@@ -20,9 +24,18 @@ import { LanguageService } from '../../services/language.service';
   styleUrl: './zip-codes.scss'
 })
 export class ZipCodes implements OnInit {
-  protected readonly zipCodes = signal<string[]>([]);
+  protected readonly zipCodes = signal<ActiveEmployeeZipCode[]>([]);
+  protected readonly searchZipCode = signal('');
   protected readonly isLoading = signal(false);
   protected readonly loadError = signal(false);
+
+  protected readonly filteredZipCodes = computed(() => {
+    const search = this.searchZipCode();
+
+    return this.zipCodes().filter(employee =>
+      employee.zipCode.replace(/\D/g, '').includes(search)
+    );
+  });
 
   private readonly isBrowser: boolean;
 
@@ -56,8 +69,8 @@ export class ZipCodes implements OnInit {
     });
   }
 
-  protected formatZipCode(zipCode: string): string {
-    return zipCode.replace(/^(\d{5})(\d{3})$/, '$1-$2');
+  protected onSearchZipCode(value: string): void {
+    this.searchZipCode.set(value.replace(/\D/g, '').slice(0, 8));
   }
 
   protected t(key: Parameters<LanguageService['translate']>[0]): string {

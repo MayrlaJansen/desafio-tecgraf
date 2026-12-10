@@ -23,7 +23,7 @@ const translations = {
         systemRecords: 'Registros no sistema',
         monthlyPayroll: 'Folha do mês',
         totalProcessed: 'Valor total processado',
-        registeredZipCodes: 'CEPs cadastrados',
+        registeredZipCodes: 'Funcionários com CEP',
         foundAddresses: 'Localizados nos endereços',
         payrollTitle: 'Processar folha de pagamento',
         payrollDescription: 'Calcule os pagamentos do mês anterior.',
@@ -98,6 +98,11 @@ const translations = {
         paymentsByEmployee: 'Total de pagamentos por funcionário',
         paymentsByEmployeeDescription: 'Valores pagos a cada funcionário no período.',
         noPaymentData: 'Nenhum pagamento encontrado para este período.',
+        searchZipCodePlaceholder: 'Pesquisar pelo CEP...',
+        zipCodeColumn: 'CEP',
+        addressColumn: 'Endereço completo',
+        noZipCodeMatches: 'Nenhum funcionário encontrado para este CEP.',
+        employeeColumn: 'Funcionário'
     },
 
     en: {
@@ -119,7 +124,7 @@ const translations = {
         systemRecords: 'System records',
         monthlyPayroll: 'Monthly payroll',
         totalProcessed: 'Total amount processed',
-        registeredZipCodes: 'Registered ZIP codes',
+        registeredZipCodes: 'Employees with ZIP codes',
         foundAddresses: 'Found in addresses',
         payrollTitle: 'Process payroll',
         payrollDescription: 'Calculate payments for the previous month.',
@@ -194,6 +199,11 @@ const translations = {
         paymentsByEmployee: 'Total payments by employee',
         paymentsByEmployeeDescription: 'Amounts paid to each employee in the period.',
         noPaymentData: 'No payments found for this period.',
+        searchZipCodePlaceholder: 'Search by ZIP code...',
+        zipCodeColumn: 'ZIP code',
+        addressColumn: 'Full address',
+        noZipCodeMatches: 'No employees found for this ZIP code.',
+        employeeColumn: 'Employee'
     },
 
     es: {
@@ -215,7 +225,7 @@ const translations = {
         systemRecords: 'Registros en el sistema',
         monthlyPayroll: 'Nómina del mes',
         totalProcessed: 'Importe total procesado',
-        registeredZipCodes: 'Códigos postales registrados',
+        registeredZipCodes: 'Empleados con código postal',
         foundAddresses: 'Encontrados en las direcciones',
         payrollTitle: 'Procesar nómina',
         payrollDescription: 'Calcula los pagos del mes anterior.',
@@ -290,6 +300,11 @@ const translations = {
         paymentsByEmployee: 'Total de pagos por empleado',
         paymentsByEmployeeDescription: 'Importes pagados a cada empleado en el período.',
         noPaymentData: 'No se encontraron pagos para este período.',
+        searchZipCodePlaceholder: 'Buscar por código postal...',
+        zipCodeColumn: 'Código postal',
+        addressColumn: 'Dirección completa',
+        noZipCodeMatches: 'No se encontraron empleados para este código postal.',
+        employeeColumn: 'Empleado'
     }
 };
 

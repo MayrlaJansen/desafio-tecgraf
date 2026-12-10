@@ -14,6 +14,12 @@ export interface Employee {
   type: string;
 }
 
+export interface ActiveEmployeeZipCode {
+  employeeName: string;
+  zipCode: string;
+  address: string | null;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -30,7 +36,9 @@ export class EmployeeService {
     return this.http.get<Employee>(`${this.apiUrl}/${cpf}`);
   }
 
-  findActiveZipCodes(): Observable<string[]> {
-    return this.http.get<string[]>(`${this.apiUrl}/active/zip-codes`);
+  findActiveZipCodes(): Observable<ActiveEmployeeZipCode[]> {
+    return this.http.get<ActiveEmployeeZipCode[]>(
+      `${this.apiUrl}/active/zip-codes`
+    );
   }
 }

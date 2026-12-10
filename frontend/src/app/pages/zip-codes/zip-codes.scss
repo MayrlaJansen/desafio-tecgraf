@@ -51,29 +51,57 @@
   }
 }
 
-.zip-codes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
-}
+.search-container {
+  margin-bottom: 20px;
 
-.zip-code-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid #e9e5ee;
-  border-radius: 10px;
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #e0dbe7;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
 
-  strong {
-    font-size: 1rem;
-    letter-spacing: 0.5px;
+    &:focus {
+      border-color: #6d45a5;
+      box-shadow: 0 0 0 2px rgb(109 69 165 / 12%);
+    }
   }
 }
 
-.zip-code-icon {
-  color: #6d45a5;
-  font-size: 1.4rem;
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zip-codes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e9e5ee;
+  }
+
+  th {
+    color: #625b6b;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  td {
+    color: #393340;
+    font-size: 0.9rem;
+  }
+
+  .zip-code-value {
+    color: #6d45a5;
+    font-weight: 600;
+    white-space: nowrap;
+  }
 }
 
 .status-message,
@@ -101,12 +129,33 @@
     color: #bdb4c8;
   }
 
-  .zip-code-item {
+  .search-container input {
+    background: #302a38;
     border-color: #494052;
+    color: #f4eff7;
+
+    &::placeholder {
+      color: #a99fb3;
+    }
   }
 
-  .zip-code-item strong {
-    color: #f4eff7;
+  .zip-codes-table {
+    th,
+    td {
+      border-color: #494052;
+    }
+
+    th {
+      color: #bdb4c8;
+    }
+
+    td {
+      color: #f4eff7;
+    }
+
+    .zip-code-value {
+      color: #c5a5f0;
+    }
   }
 }
 
@@ -120,7 +169,7 @@
     padding: 16px;
   }
 
-  .zip-codes-grid {
-    grid-template-columns: 1fr;
+  .zip-codes-table {
+    min-width: 520px;
   }
 }
