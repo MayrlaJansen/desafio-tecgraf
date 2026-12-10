@@ -91,18 +91,29 @@
     text-align: left;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s;
+    transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 
     span {
-        width: 19px;
-        color: #a39baa;
-        font-size: 17px;
-        text-align: center;
+        svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            color: #a39baa;
+            transition: color 0.2s ease;
+        }
     }
 
     &:hover {
         background: #fff3f8;
         color: #d83f83;
+        transform: translateX(2px);
+
+        svg {
+            color: #d83f83;
+        }
     }
 
     &.active {
@@ -111,6 +122,10 @@
         font-weight: 600;
 
         span {
+            color: #ce3479;
+        }
+
+        svg {
             color: #ce3479;
         }
     }
@@ -164,7 +179,18 @@
 
 .icon-button {
     width: 39px;
-    font-size: 19px;
+    height: 39px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        display: block;
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
 }
 
 .language-button {
@@ -488,88 +514,88 @@
     .quick-actions {
         grid-template-columns: 1fr;
     }
-    
+
 }
 
 
 :host-context(body.dark-theme) {
-  color: #f4eff7;
-
-  .app-layout {
-    background: #17141c;
-  }
-
-  .sidebar,
-  .metric-card,
-  .panel,
-  .icon-button,
-  .language-button {
-    background: #211d28;
-    border-color: #39313f;
-  }
-
-  .brand strong,
-  .topbar h1,
-  .panel-heading h3,
-  .metric-card strong {
     color: #f4eff7;
-  }
 
-  .nav-item {
-    color: #c0b7c8;
-
-    &:hover,
-    &.active {
-      background: #392536;
-      color: #f28bb9;
-    }
-  }
-
-  .welcome-section {
-    background: linear-gradient(110deg, #382331, #29202e);
-    border-color: #59364b;
-
-    h2 {
-      color: #f3a0c5;
+    .app-layout {
+        background: #17141c;
     }
 
-    p {
-      color: #c7a7b8;
-    }
-  }
-
-  .metric-card > span,
-  .metric-card small,
-  .panel-heading p,
-  .breadcrumb,
-  .footer,
-  .brand span {
-    color: #a99eaf;
-  }
-
-  .form-placeholder {
-    label {
-      color: #c0b7c8;
+    .sidebar,
+    .metric-card,
+    .panel,
+    .icon-button,
+    .language-button {
+        background: #211d28;
+        border-color: #39313f;
     }
 
-    input {
-      background: #17141c;
-      border-color: #39313f;
-      color: #f4eff7;
-    }
-  }
-
-  .quick-action {
-    background: #292330;
-    border-color: #39313f;
-
-    span {
-      color: #d0c7d5;
+    .brand strong,
+    .topbar h1,
+    .panel-heading h3,
+    .metric-card strong {
+        color: #f4eff7;
     }
 
-    &:hover {
-      background: #392536;
-      border-color: #80506a;
+    .nav-item {
+        color: #c0b7c8;
+
+        &:hover,
+        &.active {
+            background: #392536;
+            color: #f28bb9;
+        }
     }
-  }
+
+    .welcome-section {
+        background: linear-gradient(110deg, #382331, #29202e);
+        border-color: #59364b;
+
+        h2 {
+            color: #f3a0c5;
+        }
+
+        p {
+            color: #c7a7b8;
+        }
+    }
+
+    .metric-card>span,
+    .metric-card small,
+    .panel-heading p,
+    .breadcrumb,
+    .footer,
+    .brand span {
+        color: #a99eaf;
+    }
+
+    .form-placeholder {
+        label {
+            color: #c0b7c8;
+        }
+
+        input {
+            background: #17141c;
+            border-color: #39313f;
+            color: #f4eff7;
+        }
+    }
+
+    .quick-action {
+        background: #292330;
+        border-color: #39313f;
+
+        span {
+            color: #d0c7d5;
+        }
+
+        &:hover {
+            background: #392536;
+            border-color: #80506a;
+        }
+    }
 }

@@ -100,6 +100,11 @@
     background: #e5f6ee;
     color: #42a77a;
   }
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
 }
 
 .content-grid {
@@ -366,6 +371,9 @@
   .welcome-decoration {
     padding-right: 0;
     font-size: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -386,5 +394,9 @@
 
   .quick-actions {
     grid-template-columns: 1fr;
+
+    svg {
+      flex-shrink: 0;
+    }
   }
 }

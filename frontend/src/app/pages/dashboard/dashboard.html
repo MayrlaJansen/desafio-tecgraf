@@ -3,26 +3,34 @@
         <h2>{{ t('welcome') }} 👋</h2>
         <p>{{ t('welcomeDescription') }}</p>
     </div>
-    <span class="welcome-decoration">✦</span>
+    <span class="welcome-decoration">
+        <svg lucideSparkles [size]="42"></svg>
+    </span>
 </section>
 
 <section class="metrics-grid">
     <article class="metric-card">
-        <div class="metric-icon pink">♙</div>
+        <div class="metric-icon pink">
+            <svg lucideUsers [size]="18"></svg>
+        </div>
         <span>{{ t('totalEmployees') }}</span>
         <strong>{{ isLoading() ? '...' : totalEmployees() }}</strong>
         <small>{{ t('activeEmployees') }}</small>
     </article>
 
     <article class="metric-card">
-        <div class="metric-icon purple">＄</div>
+        <div class="metric-icon purple">
+            <svg lucideWallet [size]="18"></svg>
+        </div>
         <span>{{ t('processedPayments') }}</span>
         <strong>{{ isLoading() ? '...' : totalPayments() }}</strong>
         <small>{{ t('systemRecords') }}</small>
     </article>
 
     <article class="metric-card">
-        <div class="metric-icon blue">▤</div>
+        <div class="metric-icon blue">
+            <svg lucideChartColumn [size]="18"></svg>
+        </div>
         <span>{{ t('monthlyPayroll') }}</span>
         <strong>
             {{ isLoading() ? '...' : (totalPayroll() | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}
@@ -31,7 +39,9 @@
     </article>
 
     <article class="metric-card">
-        <div class="metric-icon green">⌖</div>
+        <div class="metric-icon green">
+            <svg lucideMapPin [size]="18"></svg>
+        </div>
         <span>{{ t('registeredZipCodes') }}</span>
         <strong>{{ isLoading() ? '...' : totalZipCodes() }}</strong>
         <small>{{ t('foundAddresses') }}</small>
@@ -49,29 +59,26 @@
         </div>
 
         @if (isLoading()) {
-            <p>...</p>
+        <p>...</p>
         } @else if (chartPayments().length === 0) {
-            <p>{{ t('noPaymentData') }}</p>
+        <p>{{ t('noPaymentData') }}</p>
         } @else {
-            <div class="payments-chart">
-                @for (payment of chartPayments(); track payment.cpf) {
-                    <div class="chart-item">
-                        <div class="chart-label">
-                            <span>{{ payment.firstName }} {{ payment.lastName }}</span>
-                            <strong>
-                                {{ payment.payment | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-                            </strong>
-                        </div>
+        <div class="payments-chart">
+            @for (payment of chartPayments(); track payment.cpf) {
+            <div class="chart-item">
+                <div class="chart-label">
+                    <span>{{ payment.firstName }} {{ payment.lastName }}</span>
+                    <strong>
+                        {{ payment.payment | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+                </div>
 
-                        <div class="chart-bar-background">
-                            <div
-                                class="chart-bar"
-                                [style.width.%]="getPaymentBarWidth(payment.payment)"
-                            ></div>
-                        </div>
-                    </div>
-                }
+                <div class="chart-bar-background">
+                    <div class="chart-bar" [style.width.%]="getPaymentBarWidth(payment.payment)"></div>
+                </div>
             </div>
+            }
+        </div>
         }
     </article>
 
@@ -85,11 +92,13 @@
 
         <div class="quick-actions">
             <button class="quick-action" routerLink="/employees">
-                ♙ <span>{{ t('employees') }}</span>
+                <svg lucideUsers [size]="18"></svg>
+                <span>{{ t('employees') }}</span>
             </button>
 
             <button class="quick-action" routerLink="/payment-processing">
-                ＄ <span>{{ t('processPayments') }}</span>
+                <svg lucideWallet [size]="18"></svg>
+                <span>{{ t('processPayments') }}</span>
             </button>
         </div>
     </article>

@@ -8,12 +8,14 @@ import {
 } from '@angular/core';
 
 import { isPlatformBrowser, CurrencyPipe } from '@angular/common';
-import { EmployeeService, Employee } from '../../services/employee.service';
 
+import { LucideRefreshCw } from '@lucide/angular';
+
+import { EmployeeService, Employee } from '../../services/employee.service';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, LucideRefreshCw],
   selector: 'app-employees',
   styleUrl: './employees.scss',
   templateUrl: './employees.html',

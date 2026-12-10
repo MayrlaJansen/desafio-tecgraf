@@ -7,12 +7,15 @@ import {
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
+
+import { LucideMapPin } from '@lucide/angular';
+
 import { EmployeeService } from '../../services/employee.service';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-zip-codes',
-  imports: [],
+  imports: [LucideMapPin],
   templateUrl: './zip-codes.html',
   styleUrl: './zip-codes.scss'
 })

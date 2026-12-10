@@ -23,6 +23,11 @@
 }
 
 .refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
   padding: 10px 16px;
   border: none;
   border-radius: 8px;
@@ -30,6 +35,11 @@
   color: #fff;
   font-weight: 600;
   cursor: pointer;
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
 
   &:hover {
     background: #6d28d9;
@@ -139,6 +149,7 @@
 
 /* Modo escuro */
 :host-context(body.dark-theme) {
+
   .page-header p,
   .employees-count {
     color: #b7aebf;
@@ -170,6 +181,7 @@
 }
 
 @media (max-width: 600px) {
+
   .page-header,
   .employees-toolbar {
     align-items: stretch;

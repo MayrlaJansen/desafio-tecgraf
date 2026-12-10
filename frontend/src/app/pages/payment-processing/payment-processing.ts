@@ -1,10 +1,13 @@
 import { Component, signal } from '@angular/core';
+
+import { LucideWallet } from '@lucide/angular';
+
 import { PaymentService } from '../../services/payment.service';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-payment-processing',
-  imports: [],
+  imports: [LucideWallet],
   templateUrl: './payment-processing.html',
   styleUrl: './payment-processing.scss'
 })

@@ -9,11 +9,34 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
+import {
+  LucideLayoutDashboard,
+  LucideUsers,
+  LucideWallet,
+  LucideHistory,
+  LucideDownload,
+  LucideMapPin,
+  LucideSettings,
+  LucideSun,
+  LucideMoon
+} from '@lucide/angular';
+
 import { LanguageService, Language } from './services/language.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    LucideLayoutDashboard,
+    LucideUsers,
+    LucideWallet,
+    LucideHistory,
+    LucideDownload,
+    LucideMapPin,
+    LucideSun,
+    LucideMoon],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

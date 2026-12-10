@@ -16,6 +16,15 @@ import localePt from '@angular/common/locales/pt';
 
 import { forkJoin } from 'rxjs';
 
+import {
+  LucideHand,
+  LucideSparkles,
+  LucideUsers,
+  LucideWallet,
+  LucideChartColumn,
+  LucideMapPin
+} from '@lucide/angular';
+
 import { LanguageService } from '../../services/language.service';
 import { EmployeeService } from '../../services/employee.service';
 import { PaymentService, Payment } from '../../services/payment.service';
@@ -24,7 +33,15 @@ registerLocaleData(localePt, 'pt-BR');
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [
+    CurrencyPipe, 
+    RouterLink,
+    LucideSparkles,
+    LucideUsers,
+    LucideWallet,
+    LucideChartColumn,
+    LucideMapPin
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

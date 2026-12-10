@@ -13,33 +13,33 @@
 
       <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" #dashboardRoute="routerLinkActive"
         [routerLinkActiveOptions]="{ exact: true }">
-        <span>▦</span>
+        <svg lucideLayoutDashboard [size]="18"></svg>
         {{ t('dashboard') }}
       </a>
 
       <a class="nav-item" routerLink="/employees" routerLinkActive="active" #employeesRoute="routerLinkActive">
-        <span>♙</span>
+        <svg lucideUsers [size]="18"></svg>
         {{ t('employees') }}
       </a>
 
       <a class="nav-item" routerLink="/payment-processing" routerLinkActive="active"
         #processingRoute="routerLinkActive">
-        <span>＄</span>
+        <svg lucideWallet [size]="18"></svg>
         {{ t('processPayments') }}
       </a>
 
       <a class="nav-item" routerLink="/payment-history" routerLinkActive="active" #historyRoute="routerLinkActive">
-        <span>◷</span>
+        <svg lucideHistory [size]="18"></svg>
         {{ t('history') }}
       </a>
 
       <a class="nav-item" routerLink="/payment-export" routerLinkActive="active" #exportRoute="routerLinkActive">
-        <span>⇩</span>
+        <svg lucideDownload [size]="18"></svg>
         {{ t('exportCsv') }}
       </a>
 
       <a class="nav-item" routerLink="/zip-codes" routerLinkActive="active" #zipCodesRoute="routerLinkActive">
-        <span>⌖</span>
+        <svg lucideMapPin [size]="18"></svg>
         {{ t('zipCodes') }}
       </a>
     </nav>
@@ -67,7 +67,11 @@
       <div class="topbar-actions">
         <button class="icon-button" (click)="toggleTheme()"
           [attr.aria-label]="isDarkMode() ? t('lightMode') : t('darkMode')">
-          {{ isDarkMode() ? '☀' : '☾' }}
+          @if (isDarkMode()) {
+          <svg lucideSun [size]="19"></svg>
+          } @else {
+          <svg lucideMoon [size]="19"></svg>
+          }
         </button>
 
         <select class="language-button" [value]="language.language()"
