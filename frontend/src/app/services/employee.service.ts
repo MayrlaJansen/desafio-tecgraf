@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 export interface Employee {
   cpf: string;
@@ -26,7 +27,7 @@ export interface ActiveEmployeeZipCode {
 export class EmployeeService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/employees';
+  private readonly apiUrl = `${inject(API_BASE_URL)}/employees`;
 
   findAllActive(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.apiUrl);
