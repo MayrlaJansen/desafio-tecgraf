@@ -12,7 +12,7 @@ Durante o desenvolvimento, procurei separar bem as responsabilidades do frontend
 - Java 21
 - Spring Boot
 - Spring Data JPA
-- PostgreSQL
+- PostgreSQL 17
 - Flyway para gerenciamento das migrações do banco de dados
 - Maven
 
@@ -23,6 +23,10 @@ Durante o desenvolvimento, procurei separar bem as responsabilidades do frontend
 - RxJS
 - Lucide para os ícones
 - jsPDF para exportação de relatórios em PDF
+
+### Infraestrutura
+- Docker
+- Docker Compose
 
 ## 2. Funcionalidades implementadas
 
@@ -72,14 +76,21 @@ O projeto está dividido em três diretórios principais:
 desafio-tecgraf/
 │
 ├── backend/
-│   └── Código da API em Java com Spring Boot
+│   ├── src/
+│   │   └── main/resources/db/migration/
+│   ├── Dockerfile
+│   └── .dockerignore
 │
 ├── frontend/
-│   └── Aplicação web desenvolvida com Angular
+│   ├── src/
+│   ├── Dockerfile
+│   └── .dockerignore
 │
 ├── database/
-│   └── Arquivos relacionados ao banco de dados
+│   └── initial_setup.sql
 │
+├── docker-compose.yml
+├── .env.example
 └── README.md
 ```
 
@@ -87,51 +98,60 @@ Essa separação facilita a manutenção e permite trabalhar no frontend e no ba
 
 ## 4. Decisões de desenvolvimento
 
-Algumas decisões foram tomadas pensando na organização, manutenção e evolução do sistema.
-
-**Separação entre frontend e backend**
+### Separação entre frontend e backend
 
 Optei por manter o frontend e o backend separados. O Angular consome a API REST desenvolvida em Spring Boot por meio de requisições HTTP.
 
 Isso permite que cada parte tenha suas próprias responsabilidades e facilita futuras alterações.
 
-**Regras de negócio no backend**
+### Regras de negócio no backend
 
 As regras relacionadas ao processamento e ao cálculo dos pagamentos ficam centralizadas no backend. Assim, o frontend não precisa conhecer ou reproduzir esses cálculos.
 
-**Banco de dados PostgreSQL**
+### Banco de dados PostgreSQL
 
 Escolhi o PostgreSQL para armazenar as informações do sistema, por ser um banco relacional que permite organizar os dados e manter relacionamentos entre as entidades.
 
-**Migrações com Flyway**
+### Migrações com Flyway
 
 Utilizei o Flyway para organizar as alterações na estrutura do banco de dados. Assim, as mudanças podem ser versionadas e aplicadas de maneira controlada.
 
-**Organização do frontend**
+### Organização do frontend
 
 No Angular, procurei separar as páginas, os serviços e os componentes. Os serviços ficam responsáveis pela comunicação com a API, enquanto as páginas cuidam da apresentação e das interações.
 
 Também utilizei recursos como Signals e Computed para trabalhar com estados e valores derivados na interface.
 
-**Internacionalização**
+### Internacionalização
 
 Implementei suporte a três idiomas: português, inglês e espanhol. A ideia foi evitar textos fixos espalhados pelas páginas e centralizar as traduções em um serviço.
 
-**Interface e experiência de uso**
+### Interface e experiência de uso
 
 Procurei manter uma interface simples, com navegação organizada, feedback para as ações do usuário, responsividade e opção de tema escuro.
+
+### Containerização com Docker
+
+Utilizei Docker Compose para facilitar a inicialização e integração dos serviços da aplicação.
+
+O ambiente é composto por três contêineres:
+- PostgreSQL: banco de dados.
+- Backend: API Spring Boot.
+- Frontend: aplicação Angular com renderização SSR.
+
+As configurações de conexão e credenciais são fornecidas por variáveis de ambiente.
 
 ## 5. API REST
 
 Desenvolvi a API utilizando Spring Boot, seguindo o padrão REST. As operações são organizadas por recursos, utilizando os métodos HTTP de acordo com a finalidade de cada endpoint.
 
-A comunicação entre o frontend e o backend é feita por requisições HTTP, com dados em JSON. A exportação de pagamentos é disponibilizada em formato CSV.
+A comunicação entre o frontend e o backend é feita por requisições HTTP, com dados em JSON. As exportações são disponibilizadas em CSV e PDF.
 
 ### 5.1. Endpoints de funcionários
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/employees` | Lista todos os funcionários ativos. |
+| GET | `/api/employees` | Lista os funcionários ativos. |
 | GET | `/api/employees/{cpf}` | Consulta um funcionário pelo CPF. |
 | GET | `/api/employees/active/zip-codes` | Lista os CEPs dos funcionários ativos. |
 
@@ -197,8 +217,6 @@ GET /api/payments/summary?month=11&year=2026
 GET /api/payments/export?month=11&year=2026
 ```
 
-A resposta contém um arquivo CSV para download, com os dados dos pagamentos do período selecionado.
-
 **Consultar CEPs dos funcionários ativos**
 
 ```http
@@ -215,82 +233,168 @@ Também mantive as regras de negócio no backend, deixando o frontend responsáv
 
 As validações são realizadas no backend para evitar que dados inválidos sejam processados e para manter as regras centralizadas.
 
-## 6. Como executar o projeto
+## 6. Como executar o projeto com Docker
 
-Para executar o sistema localmente, é necessário ter instalado:
+A forma recomendada de executar o projeto é utilizando Docker Compose. Dessa maneira, o banco de dados, o backend e o frontend são inicializados de forma integrada.
 
-- Java 21.
-- Node.js e npm.
-- PostgreSQL.
+### 6.1. Pré-requisitos
+
+É necessário ter instalado:
 - Git.
+- Docker Desktop (com Docker Compose).
 
-### 6.1. Configurando o banco de dados
+Não é necessário instalar Java, Node.js ou PostgreSQL separadamente para executar o ambiente containerizado.
 
-O projeto utiliza um banco PostgreSQL chamado `payment_db` e um usuário chamado `payment`.
+### 6.2. Clonar o repositório
 
-Antes de iniciar o backend, crie o banco de dados e configure o acesso de acordo com as informações utilizadas no ambiente local.
-
-As migrações do banco são gerenciadas pelo Flyway.
-
-#### 6.1.1 Estrutura do banco de dados
-
-Utilizei chaves primárias, chaves estrangeiras e restrições para manter a integridade dos dados. Por exemplo, o banco impede pagamentos duplicados para o mesmo funcionário no mesmo período e não permite valores negativos.
-
-Também criei índices para auxiliar nas consultas de funcionários ativos e nos registros de ponto.
-
-### 6.2. Executando o backend
-
-Abra um terminal na pasta `backend`:
-
-```powershell
-cd backend
+```bash
+git clone https://github.com/MayrlaJansen/desafio-tecgraf.git
 ```
 
-Inicie a aplicação:
+Acesse a pasta do projeto:
 
-```powershell
-.\mvnw.cmd spring-boot:run
+```bash
+cd desafio-tecgraf
 ```
 
-O backend ficará disponível em:
+### 6.3. Configurar as variáveis de ambiente
+
+Na raiz do projeto, crie o arquivo `.env` a partir do modelo disponibilizado:
+
+No PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edite o arquivo `.env` e defina uma senha segura para o PostgreSQL.
+
+Exemplo:
+
+```dotenv
+DB_NAME=payment_db
+DB_USERNAME=payment
+DB_PASSWORD=sua_senha_segura
+```
+
+O arquivo `.env` contém configurações locais e não deve ser enviado ao repositório. O `.env.example` serve como modelo para configuração do ambiente.
+
+### 6.4. Construir e iniciar os serviços
+
+Na raiz do projeto, execute:
+
+```bash
+docker compose up -d --build
+```
+
+O Docker Compose irá:
+1. Construir a imagem do backend.
+2. Construir a imagem do frontend.
+3. Inicializar o PostgreSQL.
+4. Aguardar o banco de dados ficar saudável.
+5. Inicializar o backend.
+6. Inicializar o frontend.
+
+O Flyway executará automaticamente as migrações pendentes do banco de dados.
+
+### 6.5. Acessar a aplicação
+
+Após a inicialização dos serviços, acesse:
+
+| Serviço | Endereço |
+|---|---|
+| Frontend Angular | http://localhost:4000 |
+| Backend Spring Boot | http://localhost:8080 |
+| API de funcionários | http://localhost:8080/api/employees |
+| PostgreSQL | localhost:5432 |
+
+### 6.6. Verificar os contêineres
+
+Para verificar se os serviços estão em execução:
+
+```bash
+docker compose ps
+```
+
+Para consultar os logs:
+
+```bash
+docker compose logs -f
+```
+
+Para consultar os logs de um serviço específico:
+
+```bash
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f db
+```
+
+### 6.7. Parar os serviços
+
+Para parar os contêineres:
+
+```bash
+docker compose down
+```
+
+Esse comando preserva os dados armazenados no volume persistente do PostgreSQL.
+
+Para remover também o volume do banco de dados e seus dados:
+
+```bash
+docker compose down -v
+```
+
+**Atenção:** o segundo comando apaga os dados persistidos no banco.
+
+## 7. Banco de dados e dados de demonstração
+
+O projeto utiliza PostgreSQL e Flyway para gerenciar a estrutura e a evolução do banco.
+
+### 7.1. Migrações automáticas
+
+Os scripts de migração estão localizados em:
 
 ```text
-http://localhost:8080
+backend/src/main/resources/db/migration/
 ```
 
-### 6.3. Executando o frontend
+As migrações são executadas automaticamente durante a inicialização do backend.
 
-Abra outro terminal na pasta `frontend`:
+### 7.2. Script SQL consolidado
 
-```powershell
-cd frontend
-```
-
-Instale as dependências:
-
-```powershell
-npm install
-```
-
-Inicie a aplicação:
-
-```powershell
-ng serve
-```
-
-O frontend ficará disponível em:
+Também disponibilizei o arquivo:
 
 ```text
-http://localhost:4200/
+database/initial_setup.sql
 ```
 
-Com o backend, o banco de dados e o frontend em execução, será possível utilizar o sistema pelo navegador.
+Esse script reúne a criação das tabelas, restrições, índices e inserção dos dados fictícios.
 
-## 7. Compilação e testes
+Ele pode ser utilizado para inicializar manualmente um banco PostgreSQL vazio, fora do fluxo de migrações do Flyway.
+
+**Importante:** não execute o script consolidado em um banco que já recebeu as migrações do Flyway, pois as tabelas e os registros já terão sido criados.
+
+### 7.3. Dados fictícios
+
+Para facilitar a demonstração e os testes, foram incluídos dados fictícios de:
+- 8 funcionários, sendo 7 ativos.
+- 24 registros de pagamentos, referentes a setembro, outubro e novembro de 2026.
+- 16 registros de ponto.
+- Endereços com CEPs fictícios.
+
+Os dados são exclusivamente ilustrativos e não representam informações reais.
+
+## 8. Compilação e testes
+
+Os testes podem ser executados localmente, sem depender dos contêineres.
 
 ### Backend
 
-Para compilar o backend:
+Na pasta `backend`:
+
+Para compilar:
 
 ```powershell
 .\mvnw.cmd clean compile
@@ -302,24 +406,75 @@ Para executar os testes:
 .\mvnw.cmd test
 ```
 
+Para executar a verificação completa:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
 ### Frontend
 
-Para compilar o frontend:
+Na pasta `frontend`:
 
-```powershell
-ng build
+Instalar as dependências:
+
+```bash
+npm install
 ```
 
-Para executar os testes:
+Executar os testes:
 
-```powershell
-ng test
+```bash
+npm test
 ```
 
-## 8. Considerações finais
+Construir a aplicação:
+
+```bash
+npm run build
+```
+
+## 9. Execução local sem Docker (opcional)
+
+Também é possível executar os serviços separadamente durante o desenvolvimento.
+
+Nesse cenário, é necessário ter instalado Java 21, Node.js, npm e PostgreSQL.
+
+### Backend
+
+Na pasta `backend`:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+O backend ficará disponível em:
+
+```text
+http://localhost:8080
+```
+
+### Frontend
+
+Na pasta `frontend`:
+
+```bash
+npm install
+npx ng serve
+```
+
+O frontend ficará disponível em:
+
+```text
+http://localhost:4200/
+```
+
+É necessário configurar o PostgreSQL e as variáveis de ambiente do backend antes de iniciar a aplicação.
+
+## 10. Considerações finais
 
 O desenvolvimento deste projeto foi uma oportunidade de trabalhar com tecnologias diferentes e integrar conhecimentos de frontend, backend e banco de dados.
 
 Procurei construir uma aplicação funcional, organizada e que pudesse ser evoluída futuramente.
 
-Além de implementar as funcionalidades solicitadas, também tive preocupação com a experiência de uso, a separação das responsabilidades e a facilidade de manutenção do código.
+Além de implementar as funcionalidades solicitadas, também tive preocupação com a experiência de uso, a separação das responsabilidades, a containerização e a facilidade de manutenção do código.
