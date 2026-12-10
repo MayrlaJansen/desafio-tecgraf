@@ -18,7 +18,7 @@ import { forkJoin } from 'rxjs';
 
 import { LanguageService } from '../../services/language.service';
 import { EmployeeService } from '../../services/employee.service';
-import { PaymentService } from '../../services/payment.service';
+import { PaymentService, Payment } from '../../services/payment.service';
 
 registerLocaleData(localePt, 'pt-BR');
 
@@ -44,6 +44,7 @@ export class Dashboard implements OnInit {
   protected readonly processedMonth = signal(0);
   protected readonly processedYear = signal(0);
   protected readonly processedEmployees = signal(0);
+  protected readonly chartPayments = signal<Payment[]>([]);
 
   private readonly isBrowser: boolean;
 
@@ -81,6 +82,9 @@ export class Dashboard implements OnInit {
         this.totalEmployees.set(employees.length);
         this.totalZipCodes.set(zipCodes.length);
         this.totalPayments.set(payments.length);
+        this.chartPayments.set(
+          [...payments].sort((a, b) => b.payment - a.payment)
+        );
 
         const payrollTotal = payments.reduce(
           (total, payment) => total + payment.payment,
@@ -118,6 +122,17 @@ export class Dashboard implements OnInit {
         this.isProcessing.set(false);
       }
     });
+  }
+
+  protected getPaymentBarWidth(payment: number): number {
+    const maxPayment = Math.max(
+      ...this.chartPayments().map(item => item.payment),
+      0
+    );
+
+    if (maxPayment === 0) return 0;
+
+    return (payment / maxPayment) * 100;
   }
 
   private getLocalDate(): string {

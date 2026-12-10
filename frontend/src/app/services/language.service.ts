@@ -95,6 +95,9 @@ const translations = {
         exportingPdf: 'Gerando PDF...',
         exportPdfSuccess: 'PDF gerado com sucesso!',
         exportPdfError: 'Erro ao gerar o PDF.',
+        paymentsByEmployee: 'Total de pagamentos por funcionário',
+        paymentsByEmployeeDescription: 'Valores pagos a cada funcionário no período.',
+        noPaymentData: 'Nenhum pagamento encontrado para este período.',
     },
 
     en: {
@@ -188,6 +191,9 @@ const translations = {
         exportingPdf: 'Generating PDF...',
         exportPdfSuccess: 'PDF generated successfully!',
         exportPdfError: 'Error generating PDF.',
+        paymentsByEmployee: 'Total payments by employee',
+        paymentsByEmployeeDescription: 'Amounts paid to each employee in the period.',
+        noPaymentData: 'No payments found for this period.',
     },
 
     es: {
@@ -281,6 +287,9 @@ const translations = {
         exportingPdf: 'Generando PDF...',
         exportPdfSuccess: '¡PDF generado correctamente!',
         exportPdfError: 'Error al generar el PDF.',
+        paymentsByEmployee: 'Total de pagos por empleado',
+        paymentsByEmployeeDescription: 'Importes pagados a cada empleado en el período.',
+        noPaymentData: 'No se encontraron pagos para este período.',
     }
 };
 

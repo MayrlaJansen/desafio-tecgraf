@@ -38,13 +38,43 @@
     </article>
 </section>
 
-@if (loadError()) {
-<p class="error-message">
-    {{ t('errorLoadingData') }}
-</p>
-}
 
 <section class="content-grid">
+    <article class="panel payments-chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>{{ t('paymentsByEmployee') }}</h3>
+                <p>{{ t('paymentsByEmployeeDescription') }}</p>
+            </div>
+        </div>
+
+        @if (isLoading()) {
+            <p>...</p>
+        } @else if (chartPayments().length === 0) {
+            <p>{{ t('noPaymentData') }}</p>
+        } @else {
+            <div class="payments-chart">
+                @for (payment of chartPayments(); track payment.cpf) {
+                    <div class="chart-item">
+                        <div class="chart-label">
+                            <span>{{ payment.firstName }} {{ payment.lastName }}</span>
+                            <strong>
+                                {{ payment.payment | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                            </strong>
+                        </div>
+
+                        <div class="chart-bar-background">
+                            <div
+                                class="chart-bar"
+                                [style.width.%]="getPaymentBarWidth(payment.payment)"
+                            ></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </article>
+
     <article class="panel quick-panel">
         <div class="panel-heading">
             <div>
@@ -56,7 +86,8 @@
         <div class="quick-actions">
             <button class="quick-action" routerLink="/employees">
                 ♙ <span>{{ t('employees') }}</span>
-            </button>s
+            </button>
+
             <button class="quick-action" routerLink="/payment-processing">
                 ＄ <span>{{ t('processPayments') }}</span>
             </button>
